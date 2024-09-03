@@ -203,12 +203,12 @@ end;
 ---
 - `procedure T2DPointArray.FilterSize(MinLen, MaxLen: Int32); overload;`
 
-Filter out groups less than 4 points 
-`FilterSize(4,999999)`
+Filter out groups less than 4 points `FilterSize(4,999999)`
+
 ![FilterSize_Small](https://github.com/user-attachments/assets/8a2397ee-f303-47d1-89f5-5b7af25e9aea)
 
-Filter out groups less than 4 and more than 60 points 
-`FilterSize(4,60)`
+Filter out groups less than 4 and more than 60 points `FilterSize(4,60)`
+
 ![FilterSize_SmallLarge](https://github.com/user-attachments/assets/ba310ebd-cc79-44aa-8e8a-505d155ad58d)
 
 

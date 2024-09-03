@@ -17,6 +17,8 @@ function TSRL.FindColors(out TPA: TPointArray; Color: TCTS2Color; Area: TBox): U
 ```
 This methods searches the screen in the area given for all pixels matching the given input color and returns a list of those colors, this is known as a TPA, `array of TPoint`, which simply means it's a list of points / coordinates.
 
+![findColorTol](https://github.com/user-attachments/assets/f8baac52-1c91-4339-85a3-d549512e3240)
+
 To access each individual point in that list you have to keep in mind that the list starts at 0, and ends at `High(MyList)` access it like `MyList[0]`, `MyList[1]`, `MyList[2]`, etc. The length (how many items it contains) is accessible by calling `Length(MyList)`. For normal simple usage accessing individual points like this isn't needed, but it's important to know and understand these basics.
 
 If you look to the right, and see how it gathers all the blue pixels in the image, now imagine what happens if there are **two mario**'s in that animation, you'd have a single list containing the first Mario's pants and the second Mario's pants all jumbled up together. Later we are gonna talk about how we separate the two pants, so that they are in each their list. 
@@ -78,6 +80,8 @@ end;
 
 ClusterTPA (and SplitTPA) is a density-based clustering algorithm: given a set of points, it groups together points that are closely packed together. 
 
+![clusterTPA](https://github.com/user-attachments/assets/247f5614-7440-48fd-acb4-0b9248433206)
+
 In SRL we wrap it under the name **`TPointArray.Cluster`**.
 
 ClusterTPA walks through the list of points, starting with the first point in the list, all points that are close to this point is merged into a group with this point, once this point connect to no other point, it moves to the next point in the group, and checks if it connects to any point not already grouped, and so it goes on until every point in the group has been used to check if they have any "neighbors" that should be added to the group. Once that group is completed, a new group will be created from the first next ungrouped point in the list, where all points near it will be merged into a group with this point, etc... And so it repeat until there are no more ungrouped points in the list. 
@@ -105,11 +109,11 @@ begin
 end;
 ```
 
-[CENTER][Animation of ClusterTPA](https://media.giphy.com/media/lptSokLgzQZQQIcJIm/giphy.gif)[/CENTER]
-
 # T2DPointArray.SortByMiddle
 ---
 - `procedure T2DPointArray.SortByMiddle(From: TPoint);`
+
+![ClusterTPA_sorted_mean](https://github.com/user-attachments/assets/9dba2502-5bce-49a7-a001-1e5ce726aac7)
 
 Alright, so now we have a ton of groups, in order to click the group closest to our-self we change the order in which the groups are stored, so that the group closest to us is the first one in the list of groups. This is where **`T2DPointArray.SortByMiddle`** comes to play. It will reorder the groups, so that the first group in the list is closest to the given point, which in our case would be the center of the mainscreen, the second group is the second closest to us, and so on. 
 
@@ -135,11 +139,11 @@ begin
 end;
 ```
 
-[CENTER][Animation of sorted by middle, and how the middle affects order](https://media.giphy.com/media/jxbsOjIL0s48N9mHE1/giphy.gif)[/CENTER]
-
 # T2DPointArray.SortByIndex
 ---
 - `procedure T2DPointArray.SortByIndex(From: TPoint; Index: Int32 = 0);`
+
+![ClusterTPA_sorted_first](https://github.com/user-attachments/assets/4ae63914-82ff-4fd3-93a5-d7f8b740b1bc)
 
 So, to avoid the above problem the method SortByIndex solves the sorting by instead of sorting by the geometric mean, it instead sorts the groups by looking at the n-th coordinate in the group, and checking how far away that's from the given point (in our case center). By default it will use the first coordinate in every group `index: Int32 = 0`.
 
@@ -195,11 +199,20 @@ begin
 end;
 ```
 
-[CENTER][Animation of sorted by size](https://media.giphy.com/media/9PeO9ezroQqqrCmzLu/giphy.gif)[/CENTER]
-
 # T2DPointArray.FilterSize
 ---
 - `procedure T2DPointArray.FilterSize(MinLen, MaxLen: Int32); overload;`
+
+[CENTER]Filter out groups less than 4 points 
+`FilterSize(4,999999)`[/CENTER]
+![FilterSize_Small](https://github.com/user-attachments/assets/8a2397ee-f303-47d1-89f5-5b7af25e9aea)
+
+[CENTER]Filter out groups less than 4 and more than 60 points 
+`FilterSize(4,60)`[/CENTER]
+![FilterSize_SmallLarge](https://github.com/user-attachments/assets/ba310ebd-cc79-44aa-8e8a-505d155ad58d)
+
+
+
 
 In most cases you know that the size of the interesting groups roughly contains a certain number of points, so this is where **`ATPA.FilterSize`** helps out, it will remove outlier groups that does not have a length within the given range.
 
@@ -236,14 +249,6 @@ begin
   end;
 end;
 ```
-
-[CENTER]Filter out groups less than 4 points 
-`FilterSize(4,999999)`[/CENTER]
-![Filter out groups less than 4 points](https://media.giphy.com/media/4EEI8PmekVHRpHsSwd/giphy.gif)
-
-[CENTER]Filter out groups less than 4 and more than 60 points 
-`FilterSize(4,60)`[/CENTER]
-![Filter out groups less than 4 and more than 60 points](https://media.giphy.com/media/wZOZm7Tem0K0AnHA7F/giphy.gif)
 
 # Putting together what we have learnt so far
 ---

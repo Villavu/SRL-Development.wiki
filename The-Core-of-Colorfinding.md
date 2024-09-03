@@ -30,12 +30,12 @@ If you look to the right, and see how it gathers all the blue pixels in the imag
 - `TPoint = record X,Y: Int32 end;`
 
 ## Explaining the parameters:
-**`out TPA: TPointArray;`**
+`out TPA: TPointArray;`
 ---
 `out` indicates that this is a Result parameter, which means that the function returns something here. 
 This function returns the list of points that was gathered, see animation, in the bottom of it you see it builds a list of two dimensional points (coordinates). This list is what's returned here.
 
-**`Color: TCTS2Color;`**
+`Color: TCTS2Color;`
 ---
 The parameter expects a "CTS2" color. There's a function in SRL that's named `CTS2` which you can use to build such a color. The function `CTS2` expects at minimum two parameter, `Color` and `Tolerance`, but accept two additional parameters which gives you better precision when searching for colors, these two extra parameters are `HueMod` and `SatMod`.
 
@@ -44,7 +44,7 @@ myColor := CTS2($54323, 15);
 myAccurateColor := CTS2($54323, 15, 0.754, 0.094);
 ```
 
-**`Area: TBox;`**
+`Area: TBox;`
 ---
 First you need to understand that a TBox consists of two coordinates, an upper-left coordinate, and a lower-right coordinate.
 This box explains where on the screen you wish to search.

@@ -17,7 +17,7 @@ function TSRL.FindColors(out TPA: TPointArray; Color: TCTS2Color; Area: TBox): U
 ```
 This methods searches the screen in the area given for all pixels matching the given input color and returns a list of those colors, this is known as a TPA, `array of TPoint`, which simply means it's a list of points / coordinates.
 
-A search for marios pants.
+Animation, where we search for blue colors (his pants).
 
 ![findColorTol](https://github.com/user-attachments/assets/f8baac52-1c91-4339-85a3-d549512e3240)
 
@@ -71,9 +71,8 @@ begin
 end;
 ```
 
----
 
-[CENTER][Animation, where we search for blue colors (his pants).](https://media.giphy.com/media/PNvzz655BsYVQgq7Ty/giphy.gif)[/CENTER]
+
 
 # ClusterTPA & SplitTPA
 ---

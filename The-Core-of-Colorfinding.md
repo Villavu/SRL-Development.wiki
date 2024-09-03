@@ -17,6 +17,8 @@ function TSRL.FindColors(out TPA: TPointArray; Color: TCTS2Color; Area: TBox): U
 ```
 This methods searches the screen in the area given for all pixels matching the given input color and returns a list of those colors, this is known as a TPA, `array of TPoint`, which simply means it's a list of points / coordinates.
 
+A search for marios pants.
+
 ![findColorTol](https://github.com/user-attachments/assets/f8baac52-1c91-4339-85a3-d549512e3240)
 
 To access each individual point in that list you have to keep in mind that the list starts at 0, and ends at `High(MyList)` access it like `MyList[0]`, `MyList[1]`, `MyList[2]`, etc. The length (how many items it contains) is accessible by calling `Length(MyList)`. For normal simple usage accessing individual points like this isn't needed, but it's important to know and understand these basics.
